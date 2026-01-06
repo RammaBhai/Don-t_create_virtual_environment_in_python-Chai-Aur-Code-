@@ -1,0 +1,75 @@
+🌟 FastAPI + Uvicorn Advanced Workflow Roadmap
+
+Uvicorn & FastAPI Commands
+│
+├── 1️⃣ Install Uvicorn (Inside Virtual Environment)
+│   ├── Basic Installation:
+│   │     pip install uvicorn
+│   ├── Recommended Extras for Prod:
+│   │     pip install "uvicorn[standard]"
+│   └── Verify Installation:
+│         uvicorn --version
+│
+├── 2️⃣ Run a FastAPI App (Development Mode)
+│   ├── Syntax:
+│   │     uvicorn <python_file_name>:<app_instance> --reload
+│   ├── Example:
+│   │     uvicorn main:app --reload
+│   ├── Explanation:
+│   │     - `main` → Python file (main.py)
+│   │     - `app`  → FastAPI instance inside that file (`app = FastAPI()`)
+│   │     - `--reload` → Auto-reloads server on code changes
+│   └── Notes:
+│         - Only for development (debugging)
+│         - Supports hot reload on file change
+│
+├── 3️⃣ Specify Host & Port (Dev or Prod)
+│   ├── Command:
+│   │     uvicorn main:app --reload --host 0.0.0.0 --port 8000
+│   ├── Explanation:
+│   │     - `--host 0.0.0.0` → Allow external connections (LAN)
+│   │     - `--port 8000` → Default port for local dev
+│   └── Tips:
+│         - Use `127.0.0.1` to restrict to localhost
+│         - Change port if 8000 is busy: `--port 8080`
+│
+├── 4️⃣ Run in Production Mode (No Auto-Reload)
+│   ├── Command:
+│   │     uvicorn main:app --host 0.0.0.0 --port 8000
+│   ├── Notes:
+│   │     - Disable `--reload` for production
+│   │     - Consider adding `--workers <n>` for concurrency
+│   │         - Example: `uvicorn main:app --host 0.0.0.0 --port 8000 --workers 4`
+│   └── Best Practices:
+│         - Use **Gunicorn + Uvicorn workers** for robust production
+│         - Example:
+│             gunicorn main:app -w 4 -k uvicorn.workers.UvicornWorker
+│
+├── 5️⃣ Optional Flags / Advanced Options
+│   ├── `--reload-dir <path>` → Watch specific folder for changes
+│   ├── `--log-level <level>` → Set log verbosity (info, debug, warning, error)
+│   ├── `--ssl-keyfile <file>` + `--ssl-certfile <file>` → Enable HTTPS
+│   ├── `--lifespan on/off` → Manage startup/shutdown events
+│   └── `--factory` → Use when `app` is created via a function (`get_app()`)
+│
+├── 6️⃣ Check Server & Health
+│   ├── Test URL in browser: http://127.0.0.1:8000
+│   ├── FastAPI interactive docs:
+│   │     - Swagger UI: http://127.0.0.1:8000/docs
+│   │     - ReDoc: http://127.0.0.1:8000/redoc
+│   └── Verify Uvicorn version:
+│         uvicorn --version
+│
+├── 7️⃣ Production Deployment Recommendations
+│   ├── Use Gunicorn with Uvicorn workers
+│   ├── Run behind reverse proxy (Nginx / Caddy)
+│   ├── Enable HTTPS with SSL/TLS
+│   ├── Use systemd / Supervisor for service management
+│   └── Enable logging + monitoring
+│
+└── 8️⃣ Advanced Tips
+    ├── Always activate virtual environment before running
+    ├── Pin Uvicorn version in requirements.txt for stability
+    ├── Use environment variables for host, port, debug
+    ├── Consider Dockerizing FastAPI + Uvicorn app
+    └── Monitor performance with `uvicorn --workers` + profiling tools
